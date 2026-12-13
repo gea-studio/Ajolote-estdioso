@@ -2,7 +2,7 @@ name: Publicar Web
 on:
   workflow_dispatch:
   push:
-    paths: ['Ajolote-Estudioso-*.zip']
+    paths: ['Ajolote-Estudioso-*.zip', '.github/workflows/publicar-web.yml']
 permissions:
   contents: read
   pages: write
@@ -23,6 +23,6 @@ jobs:
     - uses: actions/configure-pages@v5
     - uses: actions/upload-pages-artifact@v3
       with:
-            paths: 'Ajolote-Estudioso-*.zip', '.github/workflows/publicar-web.yml'
+        path: site
     - id: d
       uses: actions/deploy-pages@v4
